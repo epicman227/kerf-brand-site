@@ -12,6 +12,7 @@ export const BOOK_IS_PLACEHOLDER = true;
 // Form handler stub. src/form.js validates and posts here. functions/api/lead.js stores the lead
 // and sends nothing to anyone. Without a LEADS binding it answers 503 and the form shows its error.
 export const FORM_ENDPOINT = "/api/lead";
+export const INVITE_ENDPOINT = "/api/invite-stub"; // local stub only (serve.mjs). No production function exists for it.
 
 // Hero teaser cut. null until the Video Producer's file exists. While null, the hero shows the
 // poster built in the page. Set { src, poster } and the hero plays muted, looped, inline.
@@ -342,37 +343,47 @@ export const FAQ_PAGE = {
 ],
 };
 
-// Saw and Order story, DRAFT (KERA-884, from docs/seo/launch-pages/saw-and-order.md, KERA-877).
-// States no job count, reply time, dollar, review, customer name or job photo. Do not add one without
-// Connor's data or written confirmation.
+// Saw and Order case study, DRAFT (KERA-576). Local draft only: not linked from the site, not published.
+// Every fact below traces to a repo doc named in the PR. Anything unsourced is the string "TBC" and
+// renders as a marked gap. Do not fill a TBC without Connor's data or written confirmation.
+// Case-study template. Add a story by filling this shape: sections of paragraphs, an optional
+// "notSaid" list of what the page refuses to claim, and the invite form. Copy follows KERA-877
+// (docs/seo/launch-pages/saw-and-order.md): approved facts only, no count, time or dollar.
 export const CASE = {
   file: "case",
   title: "Saw and Order, the first shop on Kerf",
   description: "Connor Grovenor runs Saw and Order Tree Care in Highlands Ranch. Kerf holds the board while he is in the tree. This page states no job count and no dollar.",
-  draftNote: "Draft. Not published.",
-  eyebrow: "Customer zero",
-  headline: ["Saw and Order is", "the first shop on Kerf"],
+  draftNote: "Draft. Not published. Nothing here is final until Connor approves it.",
+  eyebrow: "Case study",
+  headline: ["Saw and Order is", "the first shop on Kerf."],
   tagline: "Your business follows through with Kerf.",
   sub: "This page is about one real company. It is not a promise about yours.",
   sections: [
-    { eyebrow: "The shop", heading: "A working tree company.", body: [
+    { id: "shop", hue: "#B5CB6A", eyebrow: "The shop", heading: "A working tree company.", body: [
       "Connor Grovenor owns Saw and Order Tree Care in Highlands Ranch, Colorado. He is an ISA Certified Arborist. The company started in 2025. He had already been climbing for more than five years.",
     ] },
-    { eyebrow: "Why the board exists", heading: "The work is up in the tree.", body: [
+    { id: "board", hue: "#C98BDC", eyebrow: "Why the board exists", heading: "The work is up in the tree.", body: [
       "A call or a text can still come in. Kerf is the board for that gap. Leads and estimates from QuoteIQ, and calls and texts from Quo, sit in one place. Each open deal has a score and a next action. A reply is drafted in his voice. He sends it, edits it, or skips it. At the start, nothing goes out until he taps.",
       "Kerf does not answer the phone. Quo is the phone. After a missed call, Kerf can leave a text draft. He taps before it goes.",
       "QuoteIQ stays the record for the customer and the estimate. Moving a card does not write the estimate back, and it does not send a message.",
     ] },
-    { eyebrow: "What this page will not say", heading: "No figures, on purpose.", body: [
-      "Saw and Order is his own company. It is the first shop on Kerf. This page does not name a customer. It does not show a job photo. It does not quote a review. It does not say how many jobs came in, how fast a reply went out, or what a job paid. Those figures were not supplied for this draft.",
-    ] },
-    { eyebrow: "The demo is a different company", heading: "North Fork Arbor Care is made up.", body: [
-      "The look other owners see is not Saw and Order. That look is North Fork Arbor Care, a made-up company. Nothing is sent while you look. Send is off on that look. No real Saw and Order customer is in that look.",
+    { id: "demo", hue: "#9FB4CF", eyebrow: "The demo", heading: "The demo is a different company.", body: [
+      "The look other owners see is not Saw and Order. That look is North Fork Arbor Care, a made-up company. Nothing is sent while you look. Send is off on that look. No real Saw and Order customer is in it.",
     ] },
   ],
-  close: {
-    heading: "If you want the same kind of board",
-    sub: "If you run 1 to 5 trucks, already estimate in QuoteIQ, and already use Quo, the next step is a demo. The booking link is TBD. The price is on the pricing page, marked DRAFT.",
-    ask: "Reply for a 20 minute look",
+  notSaid: {
+    eyebrow: "What this page will not say",
+    heading: "No numbers we cannot source.",
+    body: "This page does not name a customer, show a job photo, or quote a review. It does not say how many jobs came in, how fast a reply went out, or what a job paid. Those figures were not supplied. An owner quote goes here only when Connor writes it or approves it in writing.",
+  },
+  invite: {
+    eyebrow: "Want the same kind of board",
+    heading: "Ask for an invite.",
+    note: "If you run 1 to 5 trucks, already estimate in QuoteIQ, and already use Quo, ask for an invite. This is a draft form. In this preview it posts to a local stub and nothing is sent or saved.",
+    success: "Got it. This is the local stub, so nothing was sent.",
+    failure: "That did not go through. Please try again in a minute.",
+    trucks: ["1 truck", "2 to 3 trucks", "4 to 5 trucks", "More than 5"],
+    quo: ["Yes, on Quo now", "Not yet, but willing to move", "No"],
+    submit: "Request an invite",
   },
 };
