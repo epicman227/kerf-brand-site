@@ -1,7 +1,7 @@
 // Page content for the Kerf site. One page. Source: the approved brief on KERA-477 (STRAT-6):
 // "Positioning brief v2" and "Website rewrite plan", look locked to D v2 Rings (KERA-524).
 // Rules: no invented testimonials, numbers or logos. No "coming soon", "planned" or "beta" on a feature.
-// QuoteIQ is the only CRM named until KERA-475 merges; then QuickBooks Online may return. No substitute label. No Jobber. No price in this file: the
+// QuoteIQ is the only CRM named (beta is QuoteIQ only). No substitute label. No price in this file: the
 // cost and founding blocks come from src/pricing.local.js, which is not committed (see build.mjs).
 
 // PLACEHOLDER: Connor has not supplied the real booking link. Replace this one value.

@@ -155,7 +155,7 @@ main:focus{outline:none}
   .cards,.steps{grid-template-columns:1fr}
   .split,.faq-in,.contact-in{grid-template-columns:1fr}
   .ledger-row{grid-template-columns:1fr;gap:4px}
-  .foot nav{margin-left:0}
+  .foot nav{margin-left:0;flex-wrap:wrap;gap:0 16px}
 }
 
 /* pricing and founding pages (KERA-571) */

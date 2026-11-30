@@ -431,7 +431,7 @@ function PricingPage({ pg, pricing }) {
             <h2>Want the walk-through?</h2>
             <p className="lead">{pg.more}</p>
             <Ask>Reply for a 20 minute look</Ask>
-            <p className="fine"><a className="textlink" href="founding.html">See the founding customer terms</a></p>
+            <p className="fine"><a className="textlink standalone" href="founding.html">See the founding customer terms</a></p>
           </div>
         </section>
       </main>
@@ -461,7 +461,7 @@ function FaqPage({ pg }) {
             <h2>Want to see it?</h2>
             <p className="lead">The price is on the pricing page, marked DRAFT.</p>
             <Ask>Reply for a 20 minute look</Ask>
-            <p className="fine"><a className="textlink" href="pricing.html">See the pricing page</a></p>
+            <p className="fine"><a className="textlink standalone" href="pricing.html">See the pricing page</a></p>
           </div>
         </section>
       </main>
