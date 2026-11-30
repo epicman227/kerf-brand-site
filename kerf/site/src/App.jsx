@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BOOK_URL, BOOK_IS_PLACEHOLDER, FORM_ENDPOINT, HERO_VIDEO, PRICING, FOUNDING_PAGE, FAQ_PAGE } from "./content.js";
-import { submitLead } from "./form.js";
+import { BOOK_URL, BOOK_IS_PLACEHOLDER, FORM_ENDPOINT, INVITE_ENDPOINT, HERO_VIDEO, PRICING, FOUNDING_PAGE, FAQ_PAGE } from "./content.js";
+import { submitLead, validate } from "./form.js";
 
 const MARK = typeof __KERF_MARK__ !== "undefined" ? __KERF_MARK__ : "";
 const MARK_MONO = typeof __KERF_MARK_MONO__ !== "undefined" ? __KERF_MARK_MONO__ : "";
@@ -276,8 +276,41 @@ function Walkthrough({ w }) {
   );
 }
 
+function InviteForm({ f }) {
+  const [status, setStatus] = useState("idle");
+  const submit = async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    if (![data.name, data.company, data.phone].every((v) => String(v || "").trim()) || !validate(data)) return setStatus("invalid");
+    setStatus("sending");
+    try {
+      const res = await fetch(INVITE_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+      setStatus(res.ok ? "sent" : "error");
+    } catch (_) { setStatus("error"); }
+  };
+  return (
+    <form className="form" data-reveal style={{ transitionDelay: "120ms" }} onSubmit={submit} noValidate>
+      {status === "sent" ? (
+        <div className="thanks" role="status"><strong>{f.success}</strong></div>
+      ) : (
+        <>
+          <label>Name<input required name="name" autoComplete="name" /></label>
+          <label>Company<input required name="company" autoComplete="organization" /></label>
+          <label>Phone<input required name="phone" type="tel" autoComplete="tel" /></label>
+          <label>Email<input required name="email" type="email" autoComplete="email" /></label>
+          <label>How many trucks?<select name="trucks" defaultValue=""><option value="" disabled>Choose one</option>{f.trucks.map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label>Do you use Quo?<select name="quo" defaultValue=""><option value="" disabled>Choose one</option>{f.quo.map((x) => <option key={x}>{x}</option>)}</select></label>
+          <input name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
+          <button className="btn btn-ghost" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : f.submit}</button>
+          {status === "invalid" && <p className="fine" role="alert">Check your name, company, phone and email.</p>}
+          {status === "error" && <p className="fine" role="alert">{f.failure}</p>}
+        </>
+      )}
+    </form>
+  );
+}
+
 function CaseStudy({ c, page }) {
-  const hues = ["#B5CB6A", "#C98BDC", "#9FB4CF", "#BFAD90"];
   return (
     <>
       <Nav home={false} />
@@ -289,17 +322,23 @@ function CaseStudy({ c, page }) {
           <p className="lead">{c.sub}</p>
           <p className="fine">{c.tagline}</p>
         </div></section>
-        {c.sections.map((x, n) => (
-          <Band key={x.eyebrow} hue={hues[n % hues.length]}>
+        {c.sections.map((s) => (
+          <Band key={s.id} id={s.id} hue={s.hue}>
             <div className="split">
-              <div data-reveal><p className="eyebrow">{x.eyebrow}</p><h2>{x.heading}</h2></div>
-              <div data-reveal>{x.body.map((p, k) => <p key={k} className="lead">{p}</p>)}</div>
+              <div data-reveal><p className="eyebrow">{s.eyebrow}</p><h2>{s.heading}</h2></div>
+              <div data-reveal>{s.body.map((p, i) => <p key={i} className="lead">{p}</p>)}</div>
             </div>
           </Band>
         ))}
-        <section className="close"><div className="wrap" data-reveal>
-          <h2>{c.close.heading}</h2><p className="lead">{c.close.sub}</p>
-          <Ask>{c.close.ask}</Ask>
+        <Band id="not-said" hue="#BFAD90">
+          <div className="split">
+            <div data-reveal><p className="eyebrow">{c.notSaid.eyebrow}</p><h2>{c.notSaid.heading}</h2></div>
+            <div data-reveal><p className="lead">{c.notSaid.body}</p></div>
+          </div>
+        </Band>
+        <section className="close" id="invite"><div className="wrap contact-in">
+          <div data-reveal><p className="eyebrow">{c.invite.eyebrow}</p><h2>{c.invite.heading}</h2><p className="lead">{c.invite.note}</p></div>
+          <InviteForm f={c.invite} />
         </div></section>
       </main>
       <Footer page={page} />
