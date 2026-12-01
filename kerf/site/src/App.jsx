@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BOOK_URL, BOOK_IS_PLACEHOLDER, FORM_ENDPOINT, INVITE_ENDPOINT, HERO_VIDEO, PRICING, FOUNDING_PAGE, FAQ_PAGE } from "./content.js";
+import { CONTACT_EMAIL, BOOK_URL, BOOK_IS_PLACEHOLDER, FORM_ENDPOINT, INVITE_ENDPOINT, HERO_VIDEO, PRICING, FOUNDING_PAGE, FAQ_PAGE } from "./content.js";
 import { submitLead, validate } from "./form.js";
 
 const MARK = typeof __KERF_MARK__ !== "undefined" ? __KERF_MARK__ : "";
@@ -410,6 +410,27 @@ function List({ items }) {
 
 function PricingPage({ pg, pricing }) {
   const plan = pricing && pricing.plan;
+  if (!plan) {
+    return (
+      <>
+        <Nav home={false} />
+        <main id="main" tabIndex={-1}>
+          <section className="band" style={{ "--hue": "#9FB4CF" }}>
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="eyebrow">{pg.eyebrow}</p>
+                <h1 className="display">Pricing is being finalized.</h1>
+                <p className="lead">Write to us for a 20 minute look and we will talk it through.</p>
+                <Ask>Reply for a 20 minute look</Ask>
+                <p className="fine"><a className="textlink standalone" href="founding.html">See the founding customer page</a></p>
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
+      </>
+    );
+  }
   return (
     <>
       <Nav home={false} />
@@ -498,7 +519,7 @@ function FaqPage({ pg }) {
         <section className="close">
           <div className="wrap" data-reveal>
             <h2>Want to see it?</h2>
-            <p className="lead">The price is on the pricing page, marked DRAFT.</p>
+            <p className="lead">Pricing is being finalized.</p>
             <Ask>Reply for a 20 minute look</Ask>
             <p className="fine"><a className="textlink standalone" href="pricing.html">See the pricing page</a></p>
           </div>
@@ -579,7 +600,7 @@ function Footer({ page }) {
         <div className="brand"><Mark size={26} /><span>kerf</span></div>
         <p>{page.footer}</p>
         <nav aria-label="Footer"><a href="index.html#suite">The suite</a><a href="pricing.html">Pricing</a><a href="founding.html">Founding customers</a><a href="faq.html">FAQ</a><a href="case.html">Saw and Order</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-        <small>© 2026 Kerf</small>
+        <small>© 2026 Kerf · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></small>
       </div>
     </footer>
   );
@@ -591,12 +612,14 @@ function Legal({ doc }) {
       <header className="nav solid" id="top"><div className="wrap nav-in"><a href="index.html" className="brand" aria-label="Kerf home"><Mark size={32} /><span>kerf</span></a></div></header>
       <main id="main" tabIndex={-1}>
         <section className="band" style={{ "--hue": "#BFAD90" }}><div className="wrap" style={{ maxWidth: 720 }}>
-          <p className="eyebrow">Pending legal review</p>
+          <p className="eyebrow">{doc.eyebrow}</p>
           <h1>{doc.title}</h1>
-          {doc.paras.map((p, i) => <p key={i} className="lead">{p}</p>)}
+          <p className="callout" role="note">{doc.draft}</p>
+          {doc.sections.map(([h, ps]) => <section key={h}><h2>{h}</h2>{ps.map((p, i) => <p key={i} className="lead">{p}</p>)}</section>)}
           <p><a className="textlink standalone" href="index.html">Back to the site</a></p>
         </div></section>
       </main>
+      <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
     </>
   );
 }

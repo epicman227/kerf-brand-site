@@ -35,8 +35,8 @@ const meta = {
   pricing: [PRICING.title, PRICING.description],
   faq: [FAQ_PAGE.title, FAQ_PAGE.description],
   founding: [FOUNDING_PAGE.title, FOUNDING_PAGE.description],
-  privacy: ["Privacy. Kerf.", "Kerf privacy page. Pending legal review."],
-  terms: ["Terms. Kerf.", "Kerf terms page. Pending legal review."],
+  privacy: ["Privacy. Kerf.", "Draft privacy page. Not in effect."],
+  terms: ["Terms. Kerf.", "Draft terms page. Not in effect."],
 };
 for (const page of ["index", "case", "pricing", "faq", "founding", "privacy", "terms"]) {
   const r = await build({

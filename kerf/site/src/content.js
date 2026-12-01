@@ -137,7 +137,8 @@ export const PRICING = {
   heading: "What the founding beta costs",
   sub: "For one owner of a tree company with 1 to 5 trucks, already estimating in QuoteIQ, already on Quo.",
   tagline: "Your business follows through with Kerf.",
-  pendingNote: "These prices are DRAFT. They are not on the live site. Reply for a 20 minute look and we will walk you through it.",
+  pendingNote: "Pricing is being finalized.",
+  publicSub: "Pricing is being finalized. Write to us for a 20 minute look and we will talk it through.",
   draftBanner: "These prices are DRAFT. Accepted for a demo call and the sales deck. Not approved for the public site.",
   foundingHeading: "Founding customers",
   foundingLead: "The first 3 to 5 companies. Whether a slot is still open: TBD. This page does not promise one.",
@@ -237,24 +238,34 @@ export const FOUNDING_PAGE = {
   },
 };
 
-const PENDING = "Pending legal review. This page is a placeholder, not final, and not legal advice.";
+export const CONTACT_EMAIL = "hello@withkerf.com";
+
+const DRAFT = "DRAFT for review. Not legal advice. Not in effect. This page is not a policy or an agreement yet.";
 export const LEGAL = {
   privacy: {
     file: "privacy",
     title: "Privacy",
-    paras: [
-      PENDING,
-      "The contact form on this site collects the name, company, phone, email, and business system you type in. We use it to reply to you about a look at Kerf. We do not sell it.",
-      "The final privacy policy will replace this page after legal review.",
+    eyebrow: "Draft, not in effect",
+    draft: DRAFT,
+    sections: [
+      ["What this site asks you for", ["If you fill in a form on this site, you may type your name, company, phone number, email address, number of trucks, whether you use Quo, and the business system you use. You do not have to fill in a form. You can email " + CONTACT_EMAIL + " instead."]],
+      ["What we use it for", ["We use what you send to reply to you about a look at Kerf. We do not sell it."]],
+      ["Who reads it", ["Mail sent to " + CONTACT_EMAIL + " is forwarded to the person who runs Kerf."]],
+      ["Open items for legal review", ["How long we keep what you send. Who else may see it. How to ask for it to be deleted. Cookies and analytics, if any are added. These are not decided and are not stated here."]],
+      ["Questions", ["Write to " + CONTACT_EMAIL + "."]],
     ],
   },
   terms: {
     file: "terms",
     title: "Terms",
-    paras: [
-      PENDING,
-      "Nothing on this site is an offer, a price, or a guarantee.",
-      "The final terms will replace this page after legal review.",
+    eyebrow: "Draft, not in effect",
+    draft: DRAFT,
+    sections: [
+      ["About this site", ["This site describes Kerf for owners of tree care companies. Nothing on it is an offer, a price, or a guarantee of a result."]],
+      ["Pricing", ["Pricing is being finalized. No price on this site binds anyone."]],
+      ["The made-up company", ["Any look at Kerf on this site or on a call uses North Fork Arbor Care, a made-up company. It is not a real customer."]],
+      ["Open items for legal review", ["Terms of use for the product. Billing and cancellation terms. Liability and warranty language. Governing law. These are not decided and are not stated here."]],
+      ["Questions", ["Write to " + CONTACT_EMAIL + "."]],
     ],
   },
 };
