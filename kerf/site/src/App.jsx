@@ -124,7 +124,7 @@ function Hero({ page }) {
         </h1>
         <p className="lead" data-reveal>{page.sub}</p>
         <div className="cta-row" data-reveal>
-          <Ask>Reply for a 20 minute look</Ask>
+          <Ask>Book a 15-minute call</Ask>
           <a className="btn btn-ghost" href="#suite">See the suite</a>
         </div>
         <HeroFilm />
@@ -420,8 +420,8 @@ function PricingPage({ pg, pricing }) {
               <div className="sec-head">
                 <p className="eyebrow">{pg.eyebrow}</p>
                 <h1 className="display">Pricing is being finalized.</h1>
-                <p className="lead">Write to us for a 20 minute look and we will talk it through.</p>
-                <Ask>Reply for a 20 minute look</Ask>
+                <p className="lead">Book a 15-minute call and we will talk it through.</p>
+                <Ask>Book a 15-minute call</Ask>
                 <p className="fine"><a className="textlink standalone" href="founding.html">See the founding customer page</a></p>
               </div>
             </div>
@@ -490,7 +490,7 @@ function PricingPage({ pg, pricing }) {
           <div className="wrap" data-reveal>
             <h2>Want the walk-through?</h2>
             <p className="lead">{pg.more}</p>
-            <Ask>Reply for a 20 minute look</Ask>
+            <Ask>Book a 15-minute call</Ask>
             <p className="fine"><a className="textlink standalone" href="founding.html">See the founding customer terms</a></p>
           </div>
         </section>
@@ -520,7 +520,7 @@ function FaqPage({ pg }) {
           <div className="wrap" data-reveal>
             <h2>Want to see it?</h2>
             <p className="lead">Pricing is being finalized.</p>
-            <Ask>Reply for a 20 minute look</Ask>
+            <Ask>Book a 15-minute call</Ask>
             <p className="fine"><a className="textlink standalone" href="pricing.html">See the pricing page</a></p>
           </div>
         </section>

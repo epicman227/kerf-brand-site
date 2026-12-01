@@ -4,10 +4,9 @@
 // QuoteIQ is the only CRM named (beta is QuoteIQ only). No substitute label. No price in this file: the
 // cost and founding blocks come from src/pricing.local.js, which is not committed (see build.mjs).
 
-// PLACEHOLDER: Connor has not supplied the real booking link. Replace this one value.
-// Not a working calendar. Nothing books itself until it is replaced.
-export const BOOK_URL = "https://calendly.com/kerf-placeholder/20-minute-look";
-export const BOOK_IS_PLACEHOLDER = true;
+// Booking link supplied by Connor 2026-11-30 (Kerf Intro Call, 15 min, Google Meet). Recorded on KERA-662.
+export const BOOK_URL = "https://calendly.com/withkerf/intro";
+export const BOOK_IS_PLACEHOLDER = false;
 
 // Form handler stub. src/form.js validates and posts here. functions/api/lead.js stores the lead
 // and sends nothing to anyone. Without a LEADS binding it answers 503 and the form shows its error.
@@ -107,9 +106,9 @@ export const TREE = {
   },
   screens: [],
   close: {
-    heading: "Reply for a 20 minute look.",
+    heading: "Book a 15-minute call.",
     sub: "We show you Kerf on a made-up company, North Fork Arbor Care. No real customer data is on screen.",
-    ask: "Book 20 minutes",
+    ask: "Book a 15-minute call",
   },
   form: {
     note: "Or leave your details and we will reach out.",
@@ -138,7 +137,7 @@ export const PRICING = {
   sub: "For one owner of a tree company with 1 to 5 trucks, already estimating in QuoteIQ, already on Quo.",
   tagline: "Your business follows through with Kerf.",
   pendingNote: "Pricing is being finalized.",
-  publicSub: "Pricing is being finalized. Write to us for a 20 minute look and we will talk it through.",
+  publicSub: "Pricing is being finalized. Book a 15-minute call and we will talk it through.",
   draftBanner: "These prices are DRAFT. Accepted for a demo call and the sales deck. Not approved for the public site.",
   foundingHeading: "Founding customers",
   foundingLead: "The first 3 to 5 companies. Whether a slot is still open: TBD. This page does not promise one.",
@@ -225,8 +224,8 @@ export const FOUNDING_PAGE = {
   nextHeading: "What happens next",
   next: [
     ["You reply", "Leave your details below, or use the booking link on the home page."],
-    ["A 20 minute look", "We show you Kerf on North Fork Arbor Care, a made-up company. No real customer data is on screen."],
-    ["You decide", "If it fits, we talk through setup. If it does not, you have lost 20 minutes."],
+    ["A 15 minute call", "We show you Kerf on North Fork Arbor Care, a made-up company. No real customer data is on screen."],
+    ["You decide", "If it fits, we talk through setup. If it does not, you have lost 15 minutes."],
   ],
   form: {
     heading: "Tell us about your shop",
