@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BOOK_URL, BOOK_IS_PLACEHOLDER, FORM_ENDPOINT, HERO_VIDEO } from "./content.js";
-import { submitLead } from "./form.js";
+import { CONTACT_EMAIL, BOOK_URL, BOOK_IS_PLACEHOLDER, FORM_ENDPOINT, INVITE_ENDPOINT, HERO_VIDEO, PRICING, FOUNDING_PAGE, FAQ_PAGE } from "./content.js";
+import { submitLead, validate } from "./form.js";
 
 const MARK = typeof __KERF_MARK__ !== "undefined" ? __KERF_MARK__ : "";
 const MARK_MONO = typeof __KERF_MARK_MONO__ !== "undefined" ? __KERF_MARK_MONO__ : "";
@@ -51,7 +51,7 @@ function Band({ id, hue, children, className = "" }) {
 
 /* ---------- nav ---------- */
 
-function Nav() {
+function Nav({ home = true }) {
   const [open, setOpen] = useState(false);
   const [p, setP] = useState(0);
   const [solid, setSolid] = useState(false);
@@ -66,18 +66,19 @@ function Nav() {
     window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
-  const links = [["#suite", "The suite"], ["#quo", "Quo"], ["#week", "How a week works"], ["#faq", "FAQ"]];
+  const pre = home ? "" : "index.html";
+  const links = [[`${pre}#suite`, "The suite"], [`${pre}#quo`, "Quo"], ["pricing.html", "Pricing"], ["founding.html", "Founding customers"], [`${pre}#faq`, "FAQ"]];
   return (
     <header className={`nav ${solid ? "solid" : ""}`} id="top">
       <div className="progress" style={{ transform: `scaleX(${p})` }} />
       <div className="wrap nav-in">
-        <a href="#top" className="brand" aria-label="Kerf home"><Mark size={32} /><span>kerf</span></a>
+        <a href={home ? "#top" : "index.html"} className="brand" aria-label="Kerf home"><Mark size={32} /><span>kerf</span></a>
         <nav className="nav-links" aria-label="Primary">{links.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</nav>
         <button className={`burger ${open ? "x" : ""}`} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
       </div>
       <div className={`sheet ${open ? "open" : ""}`}>
         {links.map(([h, t]) => <a key={h} href={h} onClick={() => setOpen(false)}>{t}</a>)}
-        <a href="#contact" onClick={() => setOpen(false)}>Reply for a look</a>
+        <a href={`${pre}#contact`} onClick={() => setOpen(false)}>Reply for a look</a>
       </div>
     </header>
   );
@@ -123,7 +124,7 @@ function Hero({ page }) {
         </h1>
         <p className="lead" data-reveal>{page.sub}</p>
         <div className="cta-row" data-reveal>
-          <Ask>Reply for a 20 minute look</Ask>
+          <Ask>Book a 15-minute call</Ask>
           <a className="btn btn-ghost" href="#suite">See the suite</a>
         </div>
         <HeroFilm />
@@ -275,50 +276,69 @@ function Walkthrough({ w }) {
   );
 }
 
+function InviteForm({ f }) {
+  const [status, setStatus] = useState("idle");
+  const submit = async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    if (![data.name, data.company, data.phone].every((v) => String(v || "").trim()) || !validate(data)) return setStatus("invalid");
+    setStatus("sending");
+    try {
+      const res = await fetch(INVITE_ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+      setStatus(res.ok ? "sent" : "error");
+    } catch (_) { setStatus("error"); }
+  };
+  return (
+    <form className="form" data-reveal style={{ transitionDelay: "120ms" }} onSubmit={submit} noValidate>
+      {status === "sent" ? (
+        <div className="thanks" role="status"><strong>{f.success}</strong></div>
+      ) : (
+        <>
+          <label>Name<input required name="name" autoComplete="name" /></label>
+          <label>Company<input required name="company" autoComplete="organization" /></label>
+          <label>Phone<input required name="phone" type="tel" autoComplete="tel" /></label>
+          <label>Email<input required name="email" type="email" autoComplete="email" /></label>
+          <label>How many trucks?<select name="trucks" defaultValue=""><option value="" disabled>Choose one</option>{f.trucks.map((x) => <option key={x}>{x}</option>)}</select></label>
+          <label>Do you use Quo?<select name="quo" defaultValue=""><option value="" disabled>Choose one</option>{f.quo.map((x) => <option key={x}>{x}</option>)}</select></label>
+          <input name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px" }} />
+          <button className="btn btn-ghost" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : f.submit}</button>
+          {status === "invalid" && <p className="fine" role="alert">Check your name, company, phone and email.</p>}
+          {status === "error" && <p className="fine" role="alert">{f.failure}</p>}
+        </>
+      )}
+    </form>
+  );
+}
+
 function CaseStudy({ c, page }) {
   return (
     <>
-      <header className="nav solid" id="top"><div className="wrap nav-in"><a href="index.html" className="brand" aria-label="Kerf home"><Mark size={32} /><span>kerf</span></a></div></header>
-      <main>
+      <Nav home={false} />
+      <main id="main" tabIndex={-1}>
         <section className="hero case-hero" style={{ "--hue": "#4FBF86" }}><div className="wrap">
           <p className="draft-flag">{c.draftNote}</p>
           <p className="eyebrow">{c.eyebrow}</p>
           <h1>{c.headline[0]} <span className="grad">{c.headline[1]}</span></h1>
           <p className="lead">{c.sub}</p>
+          <p className="fine">{c.tagline}</p>
         </div></section>
-        <Band id="shop" hue="#B5CB6A">
+        {c.sections.map((s) => (
+          <Band key={s.id} id={s.id} hue={s.hue}>
+            <div className="split">
+              <div data-reveal><p className="eyebrow">{s.eyebrow}</p><h2>{s.heading}</h2></div>
+              <div data-reveal>{s.body.map((p, i) => <p key={i} className="lead">{p}</p>)}</div>
+            </div>
+          </Band>
+        ))}
+        <Band id="not-said" hue="#BFAD90">
           <div className="split">
-            <div data-reveal><p className="eyebrow">{c.shop.eyebrow}</p><h2>{c.shop.heading}</h2></div>
-            <div data-reveal>{c.shop.body.map((p, i) => <p key={i} className="lead">{p}</p>)}</div>
+            <div data-reveal><p className="eyebrow">{c.notSaid.eyebrow}</p><h2>{c.notSaid.heading}</h2></div>
+            <div data-reveal><p className="lead">{c.notSaid.body}</p></div>
           </div>
         </Band>
-        <Band id="does" hue="#C98BDC">
-          <div className="sec-head" data-reveal><p className="eyebrow">{c.does.eyebrow}</p><h2>{c.does.heading}</h2></div>
-          <div className="cards">
-            {c.does.items.map(([t, b], i) => (
-              <div key={t} className="card" data-reveal style={{ transitionDelay: `${i * 70}ms` }}><h3>{t}</h3><p>{b}</p></div>
-            ))}
-          </div>
-        </Band>
-        <Band id="numbers" hue="#9FB4CF">
-          <div className="sec-head" data-reveal><p className="eyebrow">{c.numbers.eyebrow}</p><h2>{c.numbers.heading}</h2></div>
-          <div className="ledger" data-reveal>
-            {c.numbers.rows.map(([a, b, n]) => (
-              <div key={a} className={`ledger-row ${b === "TBC" ? "tbc" : ""}`}><span className="l-a">{a}</span><span className="l-b">{b}</span><span className="l-n">{n}</span></div>
-            ))}
-          </div>
-          <p className="callout" data-reveal>{c.numbers.note}</p>
-        </Band>
-        <Band id="quote" hue="#BFAD90">
-          <div className="split">
-            <div data-reveal><p className="eyebrow">{c.quote.eyebrow}</p><h2>{c.quote.heading}</h2></div>
-            <div data-reveal><p className="lead tbc-text">{c.quote.body}</p></div>
-          </div>
-        </Band>
-        <Walkthrough w={page.walkthrough} />
-        <section className="close"><div className="wrap" data-reveal>
-          <h2>{c.close.heading}</h2><p className="lead">{c.close.sub}</p>
-          <Ask>{c.close.ask}</Ask>
+        <section className="close" id="invite"><div className="wrap contact-in">
+          <div data-reveal><p className="eyebrow">{c.invite.eyebrow}</p><h2>{c.invite.heading}</h2><p className="lead">{c.invite.note}</p></div>
+          <InviteForm f={c.invite} />
         </div></section>
       </main>
       <Footer page={page} />
@@ -369,14 +389,218 @@ function Contact({ page }) {
   );
 }
 
+
+function Teaser({ t }) {
+  return (
+    <Band id="plans" hue="#9FB4CF">
+      <div className="split">
+        <div data-reveal><p className="eyebrow">{t.eyebrow}</p><h2>{t.heading}</h2></div>
+        <div data-reveal style={{ transitionDelay: "100ms" }}>
+          <p className="lead">{t.body}</p>
+          <div className="chips">{t.links.map(([n, h]) => <a key={n} className="chip" href={h}>{n}</a>)}</div>
+        </div>
+      </div>
+    </Band>
+  );
+}
+
+function List({ items }) {
+  return <ul className="ticks">{items.map((i) => <li key={i}>{i}</li>)}</ul>;
+}
+
+function PricingPage({ pg, pricing }) {
+  const plan = pricing && pricing.plan;
+  if (!plan) {
+    return (
+      <>
+        <Nav home={false} />
+        <main id="main" tabIndex={-1}>
+          <section className="band" style={{ "--hue": "#9FB4CF" }}>
+            <div className="wrap">
+              <div className="sec-head">
+                <p className="eyebrow">{pg.eyebrow}</p>
+                <h1 className="display">Pricing is being finalized.</h1>
+                <p className="lead">Book a 15-minute call and we will talk it through.</p>
+                <Ask>Book a 15-minute call</Ask>
+                <p className="fine"><a className="textlink standalone" href="founding.html">See the founding customer page</a></p>
+              </div>
+            </div>
+          </section>
+        </main>
+        <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
+      </>
+    );
+  }
+  return (
+    <>
+      <Nav home={false} />
+      <main id="main" tabIndex={-1}>
+        <section className="band" style={{ "--hue": "#9FB4CF" }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">{pg.eyebrow}</p>
+              <h1 className="display">{pg.heading}</h1>
+              <p className="lead">{pg.sub}</p>
+              <p className="fine">{pg.tagline}</p>
+              {plan ? <p className="draftbar" role="note">{pg.draftBanner}</p> : <p className="callout">{pg.pendingNote}</p>}
+            </div>
+          </div>
+        </section>
+        <Band hue="#BFAD90">
+          <div className="sec-head" data-reveal><h2>{pg.foundingHeading}</h2><p className="lead">{pg.foundingLead}</p></div>
+          <ul className="cards four">{pg.founding.map(([t, b], n) => <li key={t} className="card" data-reveal style={{ transitionDelay: `${n * 70}ms` }}><h3>{t}</h3><p>{b}</p></li>)}</ul>
+          <p className="callout" data-reveal>{pg.foundingNote}</p>
+        </Band>
+        {plan && (
+          <Band hue="#9FB4CF">
+            <div className="sec-head" data-reveal><h2>{pg.draftPricesHeading}</h2><p className="lead">{pg.draftPricesNote}</p></div>
+            <div className="plan card" data-reveal>
+              <p className="eyebrow">DRAFT</p>
+              <p className="price"><b>{plan.price}</b> <span>{plan.per}</span></p>
+              <p className="plan-n">{plan.setup}. DRAFT.</p>
+              <p className="plan-n">{plan.term}</p>
+            </div>
+          </Band>
+        )}
+        <Band hue="#C98BDC">
+          <div className="split">
+            <div data-reveal><h2>{pg.includedHeading}</h2><List items={pg.included} /><p className="callout">{pg.recordNote}</p></div>
+            <div data-reveal style={{ transitionDelay: "100ms" }}><h2>{pg.notIncludedHeading}</h2><List items={pg.notIncluded} /></div>
+          </div>
+        </Band>
+        <Band hue="#B5CB6A">
+          <div className="split">
+            <div data-reveal>
+              <h2>{pg.shopHeading}</h2>
+              <p className="lead">{pg.shopLead}</p>
+              {pricing && pricing.shop && <p className="plan-n"><b>{pricing.shop.setup}. {pricing.shop.monthly}.</b> DRAFT.</p>}
+              <List items={pg.shop} />
+              <p className="fine">{pg.shopNote}</p>
+            </div>
+            <div data-reveal style={{ transitionDelay: "100ms" }}><h2>{pg.openHeading}</h2><List items={pg.open} /></div>
+          </div>
+        </Band>
+        <Band hue="#66B8E8">
+          <div className="split">
+            <div data-reveal><h2>{pg.quoHeading}</h2><p className="lead">{pg.quoBody}</p></div>
+            <div data-reveal style={{ transitionDelay: "100ms" }}><h2>{pg.lookHeading}</h2>{pg.lookBody.map((p, n) => <p key={n} className="lead">{p}</p>)}</div>
+          </div>
+        </Band>
+        <section className="close">
+          <div className="wrap" data-reveal>
+            <h2>Want the walk-through?</h2>
+            <p className="lead">{pg.more}</p>
+            <Ask>Book a 15-minute call</Ask>
+            <p className="fine"><a className="textlink standalone" href="founding.html">See the founding customer terms</a></p>
+          </div>
+        </section>
+      </main>
+      <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
+    </>
+  );
+}
+
+function FaqPage({ pg }) {
+  return (
+    <>
+      <Nav home={false} />
+      <main id="main" tabIndex={-1}>
+        <section className="band" style={{ "--hue": "#BFAD90" }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">{pg.eyebrow}</p>
+              <h1 className="display">{pg.heading}</h1>
+              <p className="lead">{pg.sub}</p>
+              <p className="fine">{pg.tagline}</p>
+            </div>
+          </div>
+        </section>
+        <Faq f={{ eyebrow: "Twelve answers", heading: "Plain words, no prices", items: pg.items }} />
+        <section className="close">
+          <div className="wrap" data-reveal>
+            <h2>Want to see it?</h2>
+            <p className="lead">Pricing is being finalized.</p>
+            <Ask>Book a 15-minute call</Ask>
+            <p className="fine"><a className="textlink standalone" href="pricing.html">See the pricing page</a></p>
+          </div>
+        </section>
+      </main>
+      <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
+    </>
+  );
+}
+
+function FoundingPage({ pg }) {
+  const [shown, setShown] = useState(false);
+  const submit = (e) => { e.preventDefault(); setShown(true); }; // not wired: no fetch, nothing saved or sent
+  return (
+    <>
+      <Nav home={false} />
+      <main id="main" tabIndex={-1}>
+        <section className="band" style={{ "--hue": "#BFAD90" }}>
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="eyebrow">{pg.eyebrow}</p>
+              <h1 className="display">{pg.heading}</h1>
+              <p className="lead">{pg.sub}</p>
+            </div>
+            <h2 data-reveal>{pg.getHeading}</h2>
+            <ul className="cards four">{pg.get.map(([t, b], i) => <li key={t} className="card" data-reveal style={{ transitionDelay: `${i * 70}ms` }}><h3>{t}</h3><p>{b}</p></li>)}</ul>
+          </div>
+        </section>
+        <Band hue="#B5CB6A">
+          <div className="split">
+            <div data-reveal>
+              <h2>{pg.askHeading}</h2>
+              <ul className="cards two">{pg.ask.map(([t, b]) => <li key={t} className="card"><h3>{t}</h3><p>{b}</p></li>)}</ul>
+              <p className="callout">{pg.askNote}</p>
+            </div>
+            <div data-reveal style={{ transitionDelay: "100ms" }}>
+              <h2>{pg.fitHeading}</h2>
+              <List items={pg.fit} />
+            </div>
+          </div>
+        </Band>
+        <Band hue="#66B8E8">
+          <div className="sec-head" data-reveal><h2>{pg.nextHeading}</h2></div>
+          <ol className="steps">{pg.next.map(([t, b], i) => <li key={t} className="card" data-reveal style={{ transitionDelay: `${i * 90}ms` }}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3>{t}</h3><p>{b}</p></li>)}</ol>
+        </Band>
+        <section className="close" id="contact">
+          <div className="wrap contact-in">
+            <div data-reveal><h2>{pg.form.heading}</h2><p className="draftbar" role="note">{pg.form.note}</p></div>
+            <form className="form" data-reveal style={{ transitionDelay: "120ms" }} onSubmit={submit} noValidate>
+              <label>Name<input name="name" autoComplete="name" /></label>
+              <label>Company<input name="company" autoComplete="organization" /></label>
+              <label>Phone<input name="phone" type="tel" autoComplete="tel" /></label>
+              <label>Email<input name="email" type="email" autoComplete="email" /></label>
+              <label>How many trucks?
+                <select name="trucks" defaultValue=""><option value="" disabled>Choose one</option>{pg.form.trucks.map((x) => <option key={x}>{x}</option>)}</select>
+              </label>
+              <label>What do you estimate in?
+                <select name="system" defaultValue=""><option value="" disabled>Choose one</option>{["QuoteIQ", "Something else"].map((x) => <option key={x}>{x}</option>)}</select>
+              </label>
+              <label>Are you on Quo?
+                <select name="quo" defaultValue=""><option value="" disabled>Choose one</option>{pg.form.quo.map((x) => <option key={x}>{x}</option>)}</select>
+              </label>
+              <button className="btn btn-ghost" type="submit">{pg.form.submit}</button>
+              {shown && <p className="fine" role="status">{pg.form.notConnected}</p>}
+            </form>
+          </div>
+        </section>
+      </main>
+      <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
+    </>
+  );
+}
+
 function Footer({ page }) {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
         <div className="brand"><Mark size={26} /><span>kerf</span></div>
         <p>{page.footer}</p>
-        <nav aria-label="Footer"><a href="#suite">The suite</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
-        <small>© 2026 Kerf</small>
+        <nav aria-label="Footer"><a href="index.html#suite">The suite</a><a href="pricing.html">Pricing</a><a href="founding.html">Founding customers</a><a href="faq.html">FAQ</a><a href="case.html">Saw and Order</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+        <small>© 2026 Kerf · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></small>
       </div>
     </footer>
   );
@@ -386,33 +610,37 @@ function Legal({ doc }) {
   return (
     <>
       <header className="nav solid" id="top"><div className="wrap nav-in"><a href="index.html" className="brand" aria-label="Kerf home"><Mark size={32} /><span>kerf</span></a></div></header>
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="band" style={{ "--hue": "#BFAD90" }}><div className="wrap" style={{ maxWidth: 720 }}>
-          <p className="eyebrow">Pending legal review</p>
+          <p className="eyebrow">{doc.eyebrow}</p>
           <h1>{doc.title}</h1>
-          {doc.paras.map((p, i) => <p key={i} className="lead">{p}</p>)}
+          <p className="callout" role="note">{doc.draft}</p>
+          {doc.sections.map(([h, ps]) => <section key={h}><h2>{h}</h2>{ps.map((p, i) => <p key={i} className="lead">{p}</p>)}</section>)}
           <p><a className="textlink standalone" href="index.html">Back to the site</a></p>
         </div></section>
       </main>
+      <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} />
     </>
   );
 }
 
-export default function App({ page, legal, pricing, caseStudy }) {
+export default function App({ page, legal, pricing, caseStudy, view = "index" }) {
   useReveal();
   return (
     <>
+      <a className="skip" href="#main">Skip to content</a>
       <div className="bg" aria-hidden="true"><i className="glow" /><i className="rings" /><i className="grain" /><i className="film-grain" /></div>
-      {legal ? <Legal doc={legal} /> : caseStudy ? <CaseStudy c={caseStudy} page={page} /> : (
+      {view === "pricing" ? <PricingPage pg={PRICING} pricing={pricing} /> : view === "faq" ? <FaqPage pg={FAQ_PAGE} /> : view === "founding" ? <FoundingPage pg={FOUNDING_PAGE} /> : legal ? <Legal doc={legal} /> : caseStudy ? <CaseStudy c={caseStudy} page={page} /> : (
         <>
           <Nav />
-          <main>
+          <main id="main" tabIndex={-1}>
             <Hero page={page} />
             <Suite s={page.suite} />
             <Quo q={page.quo} />
             <Crm c={page.crm} />
             {pricing && pricing.cost && <Cost c={pricing.cost} />}
             {pricing && pricing.founding && <Founding f={pricing.founding} />}
+            <Teaser t={page.teaser} />
             <Week w={page.week} />
             <Faq f={page.faq} />
             <Walkthrough w={page.walkthrough} />

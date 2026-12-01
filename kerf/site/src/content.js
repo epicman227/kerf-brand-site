@@ -1,17 +1,17 @@
 // Page content for the Kerf site. One page. Source: the approved brief on KERA-477 (STRAT-6):
 // "Positioning brief v2" and "Website rewrite plan", look locked to D v2 Rings (KERA-524).
 // Rules: no invented testimonials, numbers or logos. No "coming soon", "planned" or "beta" on a feature.
-// QuickBooks Online and QuoteIQ are the only CRMs named. No Jobber. No price in this file: the
+// QuoteIQ is the only CRM named (beta is QuoteIQ only). No substitute label. No price in this file: the
 // cost and founding blocks come from src/pricing.local.js, which is not committed (see build.mjs).
 
-// PLACEHOLDER: Connor has not supplied the real booking link. Replace this one value.
-// Not a working calendar. Nothing books itself until it is replaced.
-export const BOOK_URL = "https://calendly.com/kerf-placeholder/20-minute-look";
-export const BOOK_IS_PLACEHOLDER = true;
+// Booking link supplied by Connor 2026-11-30 (Kerf Intro Call, 15 min, Google Meet). Recorded on KERA-662.
+export const BOOK_URL = "https://calendly.com/withkerf/intro";
+export const BOOK_IS_PLACEHOLDER = false;
 
 // Form handler stub. src/form.js validates and posts here. functions/api/lead.js stores the lead
 // and sends nothing to anyone. Without a LEADS binding it answers 503 and the form shows its error.
 export const FORM_ENDPOINT = "/api/lead";
+export const INVITE_ENDPOINT = "/api/invite-stub"; // local stub only (serve.mjs). No production function exists for it.
 
 // Hero teaser cut. null until the Video Producer's file exists. While null, the hero shows the
 // poster built in the page. Set { src, poster } and the hero plays muted, looped, inline.
@@ -62,8 +62,8 @@ export const TREE = {
   crm: {
     eyebrow: "The CRM you have",
     heading: "You keep estimating where you do now.",
-    body: "Kerf does not replace your CRM. It works with QuickBooks Online and QuoteIQ. Moving a card on the board does not write back to the CRM and does not send anything.",
-    names: ["QuickBooks Online", "QuoteIQ"],
+    body: "Kerf does not replace your CRM. It works with QuoteIQ. Moving a card on the board does not write back to the CRM and does not send anything.",
+    names: ["QuoteIQ"],
   },
   week: {
     eyebrow: "How a week works",
@@ -87,7 +87,7 @@ export const TREE = {
         "If that move is not done, forward the number to a Quo number. Calls still come in, and Kerf still gets them. Forwarding is the fallback.",
         "A personal cell can stay personal. Kerf will not ask you to move it. You can forward missed calls from it instead.",
       ]],
-      ["What CRM do I need?", ["The one you estimate in now. Kerf does not replace it. This page names QuickBooks Online and QuoteIQ. You keep estimating there. Moving a card does not write back and does not send."]],
+      ["What CRM do I need?", ["The one you estimate in now. Kerf does not replace it. Kerf works with QuoteIQ. You keep estimating there. Moving a card does not write back and does not send."]],
       ["What will I see on a call?", ["North Fork Arbor Care, a made-up company. Not your books. Nothing is sent while we look."]],
       ["Is there an app store app?", ["No. It is the phone browser. Add to Home Screen."]],
     ],
@@ -106,89 +106,294 @@ export const TREE = {
   },
   screens: [],
   close: {
-    heading: "Reply for a 20 minute look.",
+    heading: "Book a 15-minute call.",
     sub: "We show you Kerf on a made-up company, North Fork Arbor Care. No real customer data is on screen.",
-    ask: "Book 20 minutes",
+    ask: "Book a 15-minute call",
   },
   form: {
     note: "Or leave your details and we will reach out.",
     success: "Got it. We will be in touch.",
     failure: "That did not go through. Please try again in a minute.",
-    systems: ["QuickBooks Online", "QuoteIQ", "Something else"],
+    systems: ["QuoteIQ", "Something else"],
+  },
+  teaser: {
+    eyebrow: "Pricing and founding customers",
+    heading: "See the plan, or be one of the first few.",
+    body: "How Kerf is priced, next to the phone bill. And what the first 3 to 5 companies get.",
+    links: [["Pricing", "pricing.html"], ["Founding customers", "founding.html"]],
   },
   footer: "Kerf. Built by an arborist, for arborists.",
 };
 
-const PENDING = "Pending legal review. This page is a placeholder, not final, and not legal advice.";
+// Pricing explainer, DRAFT (KERA-884, from docs/seo/launch-pages/pricing-explainer.md, KERA-877).
+// No dollar figure in this file. The accepted beta prices live in src/pricing.local.js (gitignored) and
+// appear only in the dist-draft build. Anything not in Connor's 2026-11-20 acceptance is marked TBD.
+export const PRICING = {
+  file: "pricing",
+  title: "What the founding beta costs | Kerf",
+  description: "Draft prices for a tree company already on QuoteIQ and Quo. Setup and monthly are marked DRAFT. Open items are marked TBD. Nothing is charged from this page.",
+  eyebrow: "Pricing",
+  heading: "What the founding beta costs",
+  sub: "For one owner of a tree company with 1 to 5 trucks, already estimating in QuoteIQ, already on Quo.",
+  tagline: "Your business follows through with Kerf.",
+  pendingNote: "Pricing is being finalized.",
+  publicSub: "Pricing is being finalized. Book a 15-minute call and we will talk it through.",
+  draftBanner: "These prices are DRAFT. Accepted for a demo call and the sales deck. Not approved for the public site.",
+  foundingHeading: "Founding customers",
+  foundingLead: "The first 3 to 5 companies. Whether a slot is still open: TBD. This page does not promise one.",
+  founding: [
+    ["Setup waived", "Setup is waived for this group. The regular setup fee is in the DRAFT block."],
+    ["Same monthly price", "The same monthly price stands after the founding group. This is not a standing discount."],
+    ["Month to month", "During the beta. No hold period, no notice period, and no prepaid year. No refund guarantee."],
+    ["Quo is not waived", "You still pay Quo for the phone. Kerf does not resell Quo. The Quo plan price on this page: TBD."],
+  ],
+  foundingNote: "In return: a case study you can publish later, and a short weekly note on what broke. The case study does not promise a result.",
+  draftPricesHeading: "DRAFT prices",
+  draftPricesNote: "Accepted for a demo call and the sales deck. Not approved for the public site.",
+  includedHeading: "What the monthly price includes",
+  included: [
+    "The scored board. Leads and estimates from QuoteIQ, and calls and texts from Quo, with a score and a next action",
+    "Drafts in your voice. You send, edit, or skip. At the start, nothing goes out until you tap",
+    "Undo holds a send for 5 seconds. A message type can send itself later only after 50 sends of that type with no edit, and only after you turn that type on in Rules. You can turn it back. Settings can stop all texts and emails to customers",
+    "Estimate follow-up, as a draft for that tap. Kerf does not book the visit for you",
+    "A review ask, as a draft, with no link in it",
+    "Referral drafts. A referral can be tracked, and the reward is queued for a tap. That tap does not pay anyone",
+    "The report on the screen, including where the work came from. Kerf does not email a weekly report",
+    "The app on your phone's home screen, from the phone browser. There is no App Store app and no Play Store app",
+  ],
+  recordNote: "QuoteIQ stays the record for the customer and the estimate. Kerf does not replace it. Moving a card does not write the estimate back, and it does not send a message.",
+  notIncludedHeading: "What is not in the founding month",
+  notIncluded: [
+    "Answering the phone",
+    "Replacing QuoteIQ. This beta reads QuoteIQ. This page does not name another connection, and it does not give a date",
+    "Reading a spreadsheet",
+    "Neighbors, Social, Scouts, Ads, and Growth. Each one is a separate yes after the first report on the screen, and only where that part can run. Not on day one",
+  ],
+  shopHeading: "If a second person taps approvals",
+  shopLead: "It is here because the accepted price includes it, for a shop that asks.",
+  shop: [
+    "Same month to month term. No refund guarantee",
+    "It is the first price, plus a second person who can tap",
+    "One of Neighbors or Social can be turned on after the first report, their choice, and not on day one",
+  ],
+  shopNote: "A neighbor card goes only on a tap, and only where the address data can address a card. This page does not name a county. A hosted social post uses a photo you upload. A third price, a prepaid year, and a per-seat price are not in the acceptance.",
+  openHeading: "Still open",
+  open: [
+    "Public page: TBD. These prices stay off the live site until Connor approves the landing page copy",
+    "Quo plan price: TBD",
+    "A side-by-side with other software prices: TBD",
+    "A comparison with the cost of a missed job: TBD. No figure was approved for a page",
+    "Booking link: TBD",
+  ],
+  quoHeading: "Quo, required",
+  quoBody: "Kerf runs on Quo. Kerf is not the phone. Kerf does not move your number. After a missed call, Kerf can leave a text draft. You tap before it goes.",
+  lookHeading: "The look, and the next step",
+  lookBody: [
+    "The look is North Fork Arbor Care, a made-up company. Nothing is sent while you look. Send is off on that look.",
+    "If you fit, the next step is a setup call. The booking link is TBD. You connect QuoteIQ and Quo. Kerf goes on the phone's home screen. No card on that call. No go-live date on that call.",
+  ],
+  more: "Questions about the plan? Reply for a look and ask in person.",
+};
+
+export const FOUNDING_PAGE = {
+  file: "founding",
+  title: "Kerf. Founding customers.",
+  description: "The first few tree companies to run on Kerf. What you get, what we ask, and who it fits.",
+  eyebrow: "Founding customers",
+  heading: "Be one of the first few.",
+  sub: "We are taking the first 3 to 5 tree companies. You get Kerf on better terms. We get your honest notes.",
+  getHeading: "What you get",
+  get: [
+    ["No setup fee", "The first 3 to 5 companies skip the setup fee."],
+    ["Same monthly price", "The monthly price stays the same."],
+    ["The whole suite", "The board, drafts, follow-up, report, business health, and the growth tools."],
+    ["Month to month", "No contract. Cancel any month."],
+  ],
+  askHeading: "What we ask",
+  ask: [
+    ["A case study", "A case study we can publish later."],
+    ["A weekly note", "A short weekly note from you on what broke."],
+  ],
+  askNote: "Your Quo bill is not waived. You pay Quo for the phone.",
+  fitHeading: "Who it fits",
+  fit: [
+    "Owners of 1 to 5 truck tree companies",
+    "A business phone on Quo, or ready to move the work number onto Quo",
+    "QuoteIQ for estimates",
+  ],
+  nextHeading: "What happens next",
+  next: [
+    ["You reply", "Leave your details below, or use the booking link on the home page."],
+    ["A 15 minute call", "We show you Kerf on North Fork Arbor Care, a made-up company. No real customer data is on screen."],
+    ["You decide", "If it fits, we talk through setup. If it does not, you have lost 15 minutes."],
+  ],
+  form: {
+    heading: "Tell us about your shop",
+    note: "This form is a draft. It is not connected to anything yet, and nothing you type here is saved or sent.",
+    notConnected: "Draft only. This form is not connected yet, so nothing was sent.",
+    trucks: ["1 truck", "2 to 3 trucks", "4 to 5 trucks", "More than 5"],
+    quo: ["Yes, on Quo now", "Not yet, but willing to move", "No"],
+    submit: "Send",
+  },
+};
+
+export const CONTACT_EMAIL = "hello@withkerf.com";
+
+const DRAFT = "DRAFT for review. Not legal advice. Not in effect. This page is not a policy or an agreement yet.";
 export const LEGAL = {
   privacy: {
     file: "privacy",
     title: "Privacy",
-    paras: [
-      PENDING,
-      "The contact form on this site collects the name, company, phone, email, and business system you type in. We use it to reply to you about a look at Kerf. We do not sell it.",
-      "The final privacy policy will replace this page after legal review.",
+    eyebrow: "Draft, not in effect",
+    draft: DRAFT,
+    sections: [
+      ["What this site asks you for", ["If you fill in a form on this site, you may type your name, company, phone number, email address, number of trucks, whether you use Quo, and the business system you use. You do not have to fill in a form. You can email " + CONTACT_EMAIL + " instead."]],
+      ["What we use it for", ["We use what you send to reply to you about a look at Kerf. We do not sell it."]],
+      ["Who reads it", ["Mail sent to " + CONTACT_EMAIL + " is forwarded to the person who runs Kerf."]],
+      ["Open items for legal review", ["How long we keep what you send. Who else may see it. How to ask for it to be deleted. Cookies and analytics, if any are added. These are not decided and are not stated here."]],
+      ["Questions", ["Write to " + CONTACT_EMAIL + "."]],
     ],
   },
   terms: {
     file: "terms",
     title: "Terms",
-    paras: [
-      PENDING,
-      "Nothing on this site is an offer, a price, or a guarantee.",
-      "The final terms will replace this page after legal review.",
+    eyebrow: "Draft, not in effect",
+    draft: DRAFT,
+    sections: [
+      ["About this site", ["This site describes Kerf for owners of tree care companies. Nothing on it is an offer, a price, or a guarantee of a result."]],
+      ["Pricing", ["Pricing is being finalized. No price on this site binds anyone."]],
+      ["The made-up company", ["Any look at Kerf on this site or on a call uses North Fork Arbor Care, a made-up company. It is not a real customer."]],
+      ["Open items for legal review", ["Terms of use for the product. Billing and cancellation terms. Liability and warranty language. Governing law. These are not decided and are not stated here."]],
+      ["Questions", ["Write to " + CONTACT_EMAIL + "."]],
     ],
   },
+};
+
+export const FAQ_PAGE = {
+  file: "faq",
+  title: "FAQ for tree care company owners | Kerf",
+  description: "Twelve plain answers for an owner already on QuoteIQ and Quo. What Kerf reads, what you tap before a text goes, and what this beta does not do. No prices on this page.",
+  eyebrow: "FAQ",
+  heading: "Questions tree care owners ask about Kerf",
+  sub: "These answers are for the owner of a tree company with 1 to 5 trucks, already estimating in QuoteIQ, already on Quo. They are not for a homeowner looking for a crew.",
+  tagline: "Your business follows through with Kerf.",
+  items: [
+  [
+    "What does Kerf do?",
+    [
+      "Leads and estimates from QuoteIQ, and calls and texts from Quo, sit on one board. Each open deal has a score and a next action, so you know who to call first. A reply is drafted in your voice. You send it, edit it, or skip it."
+    ]
+  ],
+  [
+    "Who is this beta for?",
+    [
+      "One owner. About 1 to 5 trucks. You already estimate in QuoteIQ, and you already use Quo. If that is not you, this beta does not have a booking link for you."
+    ]
+  ],
+  [
+    "Does Kerf replace QuoteIQ?",
+    [
+      "No. QuoteIQ stays the record for the customer and the estimate. Kerf reads that record. Moving a card does not write the estimate back, and it does not send a message."
+    ]
+  ],
+  [
+    "Does Kerf do the books?",
+    [
+      "No. Kerf does not become the invoice or the books. It does not read a spreadsheet."
+    ]
+  ],
+  [
+    "Does Kerf answer the phone?",
+    [
+      "No. Quo is the phone. Kerf does not pick up the call. After a missed call, Kerf can leave a text draft. You tap before it goes."
+    ]
+  ],
+  [
+    "Can a text go out before I tap?",
+    [
+      "At the start, nothing goes out until you tap. Undo holds a send for 5 seconds. A message type can send itself later only after 50 sends of that type with no edit, and only after you turn that type on in Rules. You can turn it back. Settings can stop all texts and emails to customers. A drafted text has no price and no discount."
+    ]
+  ],
+  [
+    "Does Kerf book the job?",
+    [
+      "No. Estimate follow-up is a draft. Kerf does not book the visit. A review ask is a draft, with no link in it. A referral can be tracked. The reward is queued for a tap. That tap does not pay anyone."
+    ]
+  ],
+  [
+    "What is in the report?",
+    [
+      "The report is on the screen and shows where the work came from. Kerf does not email that report."
+    ]
+  ],
+  [
+    "Is there an app?",
+    [
+      "Open Kerf in the phone browser and add it to the home screen. There is no App Store app and no Play Store app."
+    ]
+  ],
+  [
+    "What is not included at the start?",
+    [
+      "Kerf does not answer the phone. It does not replace QuoteIQ. Neighbors, Social, Scouts, Ads, and Growth are not in the founding month. Each is a separate yes after the first report on the screen, and only where that part can run. Not on day one. This page does not name a date."
+    ]
+  ],
+  [
+    "Where is the price?",
+    [
+      "Not on this page. The accepted beta price is on the pricing explainer, and each price line there is marked DRAFT. It is not on the live site. The term on that page is month to month during the beta. There is no refund guarantee. The Quo plan price is TBD. This page does not name a dollar."
+    ]
+  ],
+  [
+    "What do I see if I look?",
+    [
+      "The look is North Fork Arbor Care, a made-up company. Nothing is sent while you look. Send is off on that look. No card on that look. No go-live date. The booking link is TBD. Saw and Order is a separate story page. It is not this demo."
+    ]
+  ]
+],
 };
 
 // Saw and Order case study, DRAFT (KERA-576). Local draft only: not linked from the site, not published.
 // Every fact below traces to a repo doc named in the PR. Anything unsourced is the string "TBC" and
 // renders as a marked gap. Do not fill a TBC without Connor's data or written confirmation.
+// Case-study template. Add a story by filling this shape: sections of paragraphs, an optional
+// "notSaid" list of what the page refuses to claim, and the invite form. Copy follows KERA-877
+// (docs/seo/launch-pages/saw-and-order.md): approved facts only, no count, time or dollar.
 export const CASE = {
-  title: "Saw and Order Tree Care. Kerf case study (draft).",
-  description: "How one Front Range tree company runs its follow-up, postcards, and reporting on Kerf. Draft.",
-  draftNote: "Draft. Not published. Every line marked TBC has no source yet.",
+  file: "case",
+  title: "Saw and Order, the first shop on Kerf",
+  description: "Connor Grovenor runs Saw and Order Tree Care in Highlands Ranch. Kerf holds the board while he is in the tree. This page states no job count and no dollar.",
+  draftNote: "Draft. Not published. Nothing here is final until Connor approves it.",
   eyebrow: "Case study",
-  headline: ["One tree company.", "One place for the work."],
-  sub: "Kerf started as the system behind Saw and Order Tree Care, a Front Range tree company. Here is what it does there, and what we have not measured yet.",
-  shop: {
-    eyebrow: "The shop",
-    heading: "A working tree company.",
-    body: [
-      "Saw and Order Tree Care is a Front Range tree care company. Connor Grovenor is the owner and operator, and an ISA Certified Arborist.",
-      "He estimates in QuoteIQ and runs the business phone on Quo. Kerf reads both, so the work lives in one place without moving the shop off its tools.",
-    ],
+  headline: ["Saw and Order is", "the first shop on Kerf."],
+  tagline: "Your business follows through with Kerf.",
+  sub: "This page is about one real company. It is not a promise about yours.",
+  sections: [
+    { id: "shop", hue: "#B5CB6A", eyebrow: "The shop", heading: "A working tree company.", body: [
+      "Connor Grovenor owns Saw and Order Tree Care in Highlands Ranch, Colorado. He is an ISA Certified Arborist. The company started in 2025. He had already been climbing for more than five years.",
+    ] },
+    { id: "board", hue: "#C98BDC", eyebrow: "Why the board exists", heading: "The work is up in the tree.", body: [
+      "A call or a text can still come in. Kerf is the board for that gap. Leads and estimates from QuoteIQ, and calls and texts from Quo, sit in one place. Each open deal has a score and a next action. A reply is drafted in his voice. He sends it, edits it, or skips it. At the start, nothing goes out until he taps.",
+      "Kerf does not answer the phone. Quo is the phone. After a missed call, Kerf can leave a text draft. He taps before it goes.",
+      "QuoteIQ stays the record for the customer and the estimate. Moving a card does not write the estimate back, and it does not send a message.",
+    ] },
+    { id: "demo", hue: "#9FB4CF", eyebrow: "The demo", heading: "The demo is a different company.", body: [
+      "The look other owners see is not Saw and Order. That look is North Fork Arbor Care, a made-up company. Nothing is sent while you look. Send is off on that look. No real Saw and Order customer is in it.",
+    ] },
+  ],
+  notSaid: {
+    eyebrow: "What this page will not say",
+    heading: "No numbers we cannot source.",
+    body: "This page does not name a customer, show a job photo, or quote a review. It does not say how many jobs came in, how fast a reply went out, or what a job paid. Those figures were not supplied. An owner quote goes here only when Connor writes it or approves it in writing.",
   },
-  does: {
-    eyebrow: "What Kerf does there",
-    heading: "The core, in daily use.",
-    items: [
-      ["A scored board", "Leads and estimates from QuoteIQ and Quo become scored deals on one board, with who to call next at the top."],
-      ["Drafts in his voice", "Replies, follow-ups, and review asks are drafted in his voice. Each one is sent on his tap."],
-      ["Neighbors postcards", "For each upcoming QuoteIQ job, postcards are drafted for the nearest homes. The homes come from free county parcel data, and nothing mails without his tap."],
-      ["Reports and business health", "Funnel, sources, reply speed, and a business health view, built every night."],
-    ],
-  },
-  numbers: {
-    eyebrow: "The numbers",
-    heading: "What is sourced, and what is not.",
-    note: "TBC means we have no source yet. We would rather show a gap than a guess.",
-    rows: [
-      ["Paid jobs in QuoteIQ, as of November 2026", "68", "A running count, from the Kerf product docs. Not a monthly figure."],
-      ["Leads per week", "TBC", "Needs a report export from the shop."],
-      ["Median reply time", "TBC", "Needs a report export from the shop."],
-      ["Jobs won from follow-up", "TBC", "Needs Connor's confirmation."],
-      ["Jobs traced to a postcard", "TBC", "Needs Connor's confirmation."],
-    ],
-  },
-  quote: {
-    eyebrow: "In his words",
-    heading: "Owner quote",
-    body: "TBC. A quote goes here only when Connor writes it or approves it in writing.",
-  },
-  close: {
-    heading: "See it on a made-up company.",
-    sub: "We show you Kerf on North Fork Arbor Care. No real customer data is on screen.",
-    ask: "Book 20 minutes",
+  invite: {
+    eyebrow: "Want the same kind of board",
+    heading: "Ask for an invite.",
+    note: "If you run 1 to 5 trucks, already estimate in QuoteIQ, and already use Quo, ask for an invite. This is a draft form. In this preview it posts to a local stub and nothing is sent or saved.",
+    success: "Got it. This is the local stub, so nothing was sent.",
+    failure: "That did not go through. Please try again in a minute.",
+    trucks: ["1 truck", "2 to 3 trucks", "4 to 5 trucks", "More than 5"],
+    quo: ["Yes, on Quo now", "Not yet, but willing to move", "No"],
+    submit: "Request an invite",
   },
 };

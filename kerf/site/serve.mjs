@@ -10,6 +10,12 @@ createServer((req, res) => {
   if (p === "/") p = "/index.html";
   if (p.includes("..")) { res.writeHead(400); return res.end(); }
   const f = join(process.env.DIR || "dist", p);
+  // Local invite stub: accepts a POST, stores nothing, sends nothing. Only exists in this local server.
+  if (p === "/api/invite-stub") {
+    if (req.method !== "POST") { res.writeHead(405); return res.end(); }
+    req.resume();
+    return req.on("end", () => { res.writeHead(200, { "content-type": "application/json" }); res.end('{"ok":true,"stub":true}'); });
+  }
   if (p === "/api/lead") { res.writeHead(503, { "content-type": "application/json" }); return res.end('{"ok":false}'); }
   if (!existsSync(f)) { res.writeHead(404); return res.end("not found"); }
   res.writeHead(200, { "content-type": types[extname(f)] || "application/octet-stream" });
