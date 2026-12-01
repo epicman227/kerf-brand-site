@@ -42,7 +42,7 @@ Kerf does not post the review for them. It does not reply on Google from this se
 
 The job record stays where you already keep jobs. Kerf does not replace the CRM, and it does not pick up the phone. You keep Quo. A drafted text still does not include a price, and this article does not tell you to ask for photos.
 
-[You keep estimating where you do now](https://withkerf.com/#crm). The public site names QuickBooks Online and QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything.
+[You keep estimating where you do now](https://withkerf.com/#crm). The public site names QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything.
 
 On the board, the completed stage is labeled Ask for a review. That label is the reminder of the stage. The text still waits in the Inbox until you send it, edit it, or skip it.
 

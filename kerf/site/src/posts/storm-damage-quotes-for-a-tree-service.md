@@ -10,7 +10,7 @@ Kerf does not write that quote. You still set the price. Kerf does not quote fro
 
 Your business keeps the quote where you wrote it with Kerf.
 
-[You keep estimating where you do now](https://withkerf.com/#crm). The public site names QuickBooks Online and QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything.
+[You keep estimating where you do now](https://withkerf.com/#crm). The public site names QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything.
 
 ## The storm lead is still a lead
 

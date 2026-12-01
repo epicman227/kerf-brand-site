@@ -20,7 +20,7 @@ The board is scored. Today has a Call next list, so you can see who to call firs
 
 [The suite](https://withkerf.com/#suite) is the board, the draft, the follow-up, and the report. This article is the missed call and the text that follows it.
 
-You still estimate where you estimate now. Kerf does not replace the CRM. The public site names QuickBooks Online and QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything.
+You still estimate where you estimate now. Kerf does not replace the CRM. The public site names QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything.
 
 ## The text that is waiting
 

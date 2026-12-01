@@ -64,7 +64,7 @@ Do not add a whiteboard of the same names. The deal is the list.
 
 ## Who this is for
 
-Kerf is built for a tree care owner with about 1 to 5 trucks. If you do not have Quo, the calls and texts do not reach the board. QuoteIQ and QuickBooks Online are the systems the public site names for estimates. Kerf does not replace them. Moving a card does not write back and does not send.
+Kerf is built for a tree care owner with about 1 to 5 trucks. If you do not have Quo, the calls and texts do not reach the board. QuoteIQ is the system the public site names for estimates. Kerf does not replace it. Moving a card does not write back and does not send.
 
 There is no app store app. You open Kerf in the phone browser, and you can add it to the home screen.
 

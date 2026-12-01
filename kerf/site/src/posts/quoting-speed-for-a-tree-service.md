@@ -10,7 +10,7 @@ Kerf does not write that quote, and it does not make the pricing faster. You sti
 
 Your business keeps the quote where you wrote it with Kerf.
 
-[You keep estimating where you do now](https://withkerf.com/#crm). The public site names QuickBooks Online and QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything. You do not leave that system to use Kerf.
+[You keep estimating where you do now](https://withkerf.com/#crm). The public site names QuoteIQ. This article does not name any other system as connected. Moving a card on the board does not write back to the CRM, and it does not send anything. You do not leave that system to use Kerf.
 
 ## The open estimate on the board
 
