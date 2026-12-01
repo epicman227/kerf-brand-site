@@ -29,6 +29,22 @@ if (OUT === "dist-draft" && existsSync("src/pricing.local.js")) {
 }
 console.log("pricing draft:", pricing ? "included (local file)" : "not included");
 import { TREE, CASE, PRICING, FOUNDING_PAGE, FAQ_PAGE } from "./src/content.js";
+// Blog posts: src/posts/*.md (article text from KERA-1006, unchanged). Front matter, then the body.
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const posts = readdirSync("src/posts").filter((f) => f.endsWith(".md")).sort().map((f) => {
+  const raw = readFileSync(`src/posts/${f}`, "utf8");
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const fm = Object.fromEntries(m[1].split("\n").map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 2)]));
+  const blocks = [];
+  for (const chunk of m[2].trim().split(/\n\s*\n/)) {
+    const lines = chunk.split("\n");
+    if (/^## /.test(chunk)) blocks.push({ t: "h2", x: chunk.slice(3) });
+    else if (lines.every((l) => /^- /.test(l))) blocks.push({ t: "ul", items: lines.map((l) => l.slice(2)) });
+    else if (lines.every((l) => /^\d+\. /.test(l))) blocks.push({ t: "ol", items: lines.map((l) => l.replace(/^\d+\. /, "")) });
+    else blocks.push({ t: "p", x: lines.join(" ") });
+  }
+  return { slug: f.replace(/\.md$/, ""), ...fm, blocks };
+});
 const meta = {
   index: [TREE.title, TREE.description],
   case: [CASE.title, CASE.description],
@@ -37,11 +53,14 @@ const meta = {
   founding: [FOUNDING_PAGE.title, FOUNDING_PAGE.description],
   privacy: ["Privacy. Kerf.", "Draft privacy page. Not in effect."],
   terms: ["Terms. Kerf.", "Draft terms page. Not in effect."],
+  guides: ["Guides for tree care owners | Kerf", "Plain guides on missed calls, quotes, reviews, storms and slow season for tree care companies."],
 };
-for (const page of ["index", "case", "pricing", "faq", "founding", "privacy", "terms"]) {
+for (const p of posts) meta[`guides/${p.slug}`] = [p.titleTag, p.description];
+mkdirSync(`${OUT}/guides`, { recursive: true });
+for (const page of ["index", "case", "pricing", "faq", "founding", "privacy", "terms", "guides", ...posts.map((p) => `guides/${p.slug}`)]) {
   const r = await build({
     entryPoints: ["src/main.jsx"], bundle: true, minify: true, write: false, format: "iife", jsx: "automatic", target: ["es2019"],
-    define: { "process.env.NODE_ENV": '"production"', "__KERF_IMAGES__": JSON.stringify(have), "__KERF_LOGOS__": JSON.stringify(logos), "__KERF_PAGE__": JSON.stringify(page), "__KERF_PRICING__": JSON.stringify(pricing), "__KERF_MARK__": JSON.stringify(markSvg), "__KERF_MARK_MONO__": JSON.stringify(markMono) },
+    define: { "process.env.NODE_ENV": '"production"', "__KERF_IMAGES__": JSON.stringify(have), "__KERF_LOGOS__": JSON.stringify(logos), "__KERF_PAGE__": JSON.stringify(page), "__KERF_POSTS__": JSON.stringify(posts), "__KERF_BASE__": JSON.stringify(page.startsWith("guides/") ? "../" : ""), "__KERF_PRICING__": JSON.stringify(pricing), "__KERF_MARK__": JSON.stringify(markSvg), "__KERF_MARK_MONO__": JSON.stringify(markMono) },
     legalComments: "none",
   });
   const js = r.outputFiles[0].text;
@@ -51,8 +70,8 @@ for (const page of ["index", "case", "pricing", "faq", "founding", "privacy", "t
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<meta name="description" content="${desc}">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
 ${page === "index" ? "" : '<meta name="robots" content="noindex">'}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

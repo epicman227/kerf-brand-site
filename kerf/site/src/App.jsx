@@ -593,13 +593,13 @@ function FoundingPage({ pg }) {
   );
 }
 
-function Footer({ page }) {
+function Footer({ page, base = "" }) {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
         <div className="brand"><Mark size={26} /><span>kerf</span></div>
         <p>{page.footer}</p>
-        <nav aria-label="Footer"><a href="index.html#suite">The suite</a><a href="pricing.html">Pricing</a><a href="founding.html">Founding customers</a><a href="faq.html">FAQ</a><a href="case.html">Saw and Order</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+        <nav aria-label="Footer"><a href={`${base}index.html#suite`}>The suite</a><a href={`${base}pricing.html`}>Pricing</a><a href={`${base}founding.html`}>Founding customers</a><a href={`${base}faq.html`}>FAQ</a><a href={`${base}guides.html`}>Guides</a><a href={`${base}case.html`}>Saw and Order</a><a href={`${base}privacy.html`}>Privacy</a><a href={`${base}terms.html`}>Terms</a></nav>
         <small>© 2026 Kerf · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></small>
       </div>
     </footer>
@@ -624,13 +624,63 @@ function Legal({ doc }) {
   );
 }
 
-export default function App({ page, legal, pricing, caseStudy, view = "index" }) {
+function Inline({ x }) {
+  const out = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  let last = 0, m, i = 0;
+  while ((m = re.exec(x))) {
+    if (m.index > last) out.push(x.slice(last, m.index));
+    out.push(m[1] ? <a key={i++} className="textlink" href={m[2]}>{m[1]}</a> : <strong key={i++}>{m[3]}</strong>);
+    last = re.lastIndex;
+  }
+  if (last < x.length) out.push(x.slice(last));
+  return <>{out}</>;
+}
+
+function GuideShell({ base, children }) {
+  return (
+    <>
+      <header className="nav solid" id="top"><div className="wrap nav-in"><a href={`${base}index.html`} className="brand" aria-label="Kerf home"><Mark size={32} /><span>kerf</span></a></div></header>
+      <main id="main" tabIndex={-1}>
+        <section className="band" style={{ "--hue": "#BFAD90" }}><div className="wrap" style={{ maxWidth: 720 }}>{children}</div></section>
+      </main>
+      <Footer page={{ footer: "Kerf. Built by an arborist, for arborists." }} base={base} />
+    </>
+  );
+}
+
+function GuidesIndex({ posts, base }) {
+  return (
+    <GuideShell base={base}>
+      <p className="eyebrow">Guides</p>
+      <h1>Guides for tree care owners</h1>
+      {posts.map((p) => <section key={p.slug}><h2><a href={`guides/${p.slug}.html`}>{p.title}</a></h2><p className="lead">{p.description}</p></section>)}
+      <p><a className="textlink standalone" href="index.html">Back to the site</a></p>
+    </GuideShell>
+  );
+}
+
+function PostPage({ post, base }) {
+  return (
+    <GuideShell base={base}>
+      <p className="eyebrow"><a href={`${base}guides.html`}>Guides</a></p>
+      <h1>{post.title}</h1>
+      {post.blocks.map((b, i) => b.t === "h2" ? <h2 key={i}>{b.x}</h2>
+        : b.t === "p" ? <p key={i} className="lead"><Inline x={b.x} /></p>
+        : b.t === "ul" ? <ul key={i}>{b.items.map((x, j) => <li key={j}><Inline x={x} /></li>)}</ul>
+        : <ol key={i}>{b.items.map((x, j) => <li key={j}><Inline x={x} /></li>)}</ol>)}
+      <p><a className="textlink standalone" href={`${base}guides.html`}>More guides</a></p>
+    </GuideShell>
+  );
+}
+
+export default function App({ page, legal, pricing, caseStudy, view = "index", posts = [], post = null, base = "" }) {
   useReveal();
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <div className="bg" aria-hidden="true"><i className="glow" /><i className="rings" /><i className="grain" /><i className="film-grain" /></div>
-      {view === "pricing" ? <PricingPage pg={PRICING} pricing={pricing} /> : view === "faq" ? <FaqPage pg={FAQ_PAGE} /> : view === "founding" ? <FoundingPage pg={FOUNDING_PAGE} /> : legal ? <Legal doc={legal} /> : caseStudy ? <CaseStudy c={caseStudy} page={page} /> : (
+      {view === "guides" ? (post ? <PostPage post={post} base={base} /> : <GuidesIndex posts={posts} base={base} />) : view === "pricing" ? <PricingPage pg={PRICING} pricing={pricing} /> : view === "faq" ? <FaqPage pg={FAQ_PAGE} /> : view === "founding" ? <FoundingPage pg={FOUNDING_PAGE} /> : legal ? <Legal doc={legal} /> : caseStudy ? <CaseStudy c={caseStudy} page={page} /> : (
         <>
           <Nav />
           <main id="main" tabIndex={-1}>
